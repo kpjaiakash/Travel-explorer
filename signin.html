@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Travel explorer Signup Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: linear-gradient(135deg, pink, #2193b0);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .signup-container {
+            background: #fff;
+            padding: 2rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 1s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #2193b0;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: palevioletred;
+            font-weight: 500;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            border-color: pink;
+            outline: none;
+        }
+        .btn-signup {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(90deg, rgb(168, 42, 63), rgb(240, 223, 223));
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-signup:hover {
+            background: linear-gradient(90deg, rgb(43, 173, 228), rgba(0, 0, 255, 0));
+        }
+        .message {
+            text-align: center;
+            margin-top: 1rem;
+            color: #2193b0;
+            font-weight: 500;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preload background image for faster loading -->
+    <link rel="preload" href="back2.jpg" as="image">
+    
+    <!-- Overlay to ensure text readability -->
+    <div class="background-overlay"></div>
+    
+    <style>
+        /* Enhanced background image handling */
+        body {
+            background-image: url('back2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            /* Image quality enhancements */
+            image-rendering: -webkit-optimize-contrast;  /* Webkit browsers */
+            image-rendering: crisp-edges;               /* Firefox */
+            -ms-interpolation-mode: nearest-neighbor;   /* IE */
+            /* Enhanced sharpness */
+            filter: brightness(1.05) contrast(1.05) saturate(1.1);
+        }
+        
+        /* Overlay for better readability */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 192, 203, 0.4),
+                rgba(33, 147, 176, 0.4)
+            );
+            backdrop-filter: brightness(1.1) contrast(1.05);
+            -webkit-backdrop-filter: brightness(1.1) contrast(1.05);
+            z-index: 1;
+        }
+        
+        /* Ensure form appears above overlay */
+        .signup-container {
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(12px) brightness(1.1);
+            -webkit-backdrop-filter: blur(12px) brightness(1.1);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                background-position: center center;
+            }
+            .signup-container {
+                margin: 20px;
+                padding: 1.5rem;
+            }
+        }
+        
+        /* High DPI screen optimizations */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            body {
+                background-image: url('back2@2x.jpg'); /* If you have a high-res version */
+            }
+        }
+    </style>
+    <div class="signup-container">
+        <h2 style="color: palevioletred;">Sign Up</h2>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required style="background-color: snow;color: black;">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required style="background-color: snow;color: black;">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required style="background-color: snow;color: black;">
+            </div>
+            <button type="submit" class="btn-signup">Create Account</button>
+            <div class="message" id="message"></div>
+        </form>
+    </div>
+    <script>
+        // Dynamic feedback on signup
+        document.getElementById('signup-container').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const message = document.getElementById('form-group');
+            if (username && email && password) {
+                message.style.display = 'block';
+                message.textContent = `Welcome, ${username}! Your account has been created.`;
+                this.reset();
+            } else {
+                message.style.display = 'block';
+                message.textContent = 'Please fill in all fields.';
+            }
+        });
+    </script>
+</body>
+</html>
